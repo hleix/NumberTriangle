@@ -88,8 +88,18 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
+        NumberTriangle triangle = this;
 
-        return -1;
+        for (int i = 0; i < path.length(); i++) {
+            char c = path.charAt(i);
+            if (c == 'l') {
+                triangle = triangle.left;
+            }
+            else if (c == 'r') {
+                triangle = triangle.right;
+            }
+        }
+        return triangle.root;
     }
 
     /** Read in the NumberTriangle structure from a file.
@@ -131,7 +141,7 @@ public class NumberTriangle {
             else {
                 for (int i = 0; i < PrevRow.length; i++) {
                     PrevRow[i].setLeft(CurrRow[i]);
-                    PrevRow[i].setRight(CurrRow[i]);
+                    PrevRow[i].setRight(CurrRow[i + 1]);
                 }
             }
             //read the next line
